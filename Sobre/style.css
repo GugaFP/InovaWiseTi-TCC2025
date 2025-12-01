@@ -1,0 +1,390 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url(fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap);
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url(https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap);
+}
+
+
+:root {
+  --LaranjaWise: #FF5104;
+  --RoxoWise: #875EF7;
+  --PretoWise: #010101;
+}
+
+/*Reset CSS*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container-grid {
+  width: 80vw;
+  max-width: 1400px;
+
+  margin: 25px auto;
+}
+
+
+/*------------------ Início do Styles --------------------------*/
+
+header {
+  height: 1141px;
+  background-image: url(imgs/Fundo1HeaderCarrosel.png);
+  width: 100%;
+}
+
+
+nav {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  font-family: "Montserrat";
+  height: 18vh;
+  /* border: 3px solid rgb(106, 0, 0); */
+}
+
+.nav img{
+    height: 50px;
+}
+
+.nav-list a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-family: "Montserrat";
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.nav-list a:hover {
+  color: #dae0f7;
+
+  text-decoration-color: #dae0f7;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-list li {
+  letter-spacing: 3px;
+  margin-left: 32px;
+}
+
+.mobile-menu {
+  display: none;
+  cursor: pointer;
+}
+
+.mobile-menu div {
+  width: 32px;
+  height: 2px;
+  background: white;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+div.videoum {
+  /* border: 3px solid rgb(161, 0, 0); */
+
+
+  display: flex;
+  justify-content: center;
+  /* Centraliza horizontalmente */
+  align-items: center;
+  /* Centraliza verticalmente */
+  height: 80vh;
+}
+
+div.videoum img {
+  height: 400px;
+}
+
+.videoum a{
+  display: inline-block;         /* faz o link se comportar como botão */
+}
+
+#suporte a {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  /* espaço interno */
+  border-radius: 20px;
+}
+
+/* Fim do header */
+
+/* Seção "Nossa historia" */
+.about-section {
+  background-color: #ffffff;
+  padding: 60px 0;
+  font-family: "Montserrat", system-ui;
+  color: #777777;
+}
+
+.about-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Coluna do texto */
+.about-text {
+  flex: 1;
+}
+
+/* Título */
+.about-title {
+  font-size: 34px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.about-title-highlight {
+  color: var(--RoxoWise);
+}
+
+.about-title {
+  color: var(--RoxoWise); 
+}
+
+/* Parágrafos e listas */
+.about-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.about-list {
+  margin-left: 20px;
+  margin-bottom: 16px;
+}
+
+.about-list li {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+/* Coluna do selo GPTW */
+.about-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.about-badge img {
+  width: 140px;       /* ajusta conforme o tamanho do seu selo */
+  height: auto;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-badge {
+    margin-top: 10px;
+  }
+}
+/* ------------------------------ */
+
+#premiacoes{
+    margin-bottom: 50px;
+
+}
+
+.premiacoes{
+    /* border: solid 1.5px green ; */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+
+    padding: 10px 75px;
+}
+.premiacoes h2{
+    color: var(--RoxoWise);
+    font-family: "Montserrat";
+    font-size: 34px;
+}
+.premiacoes p{
+    font-family: "Montserrat";
+    color: #777777;
+    font-size: 18px;
+    text-align: center;
+}
+
+.trofeus{
+    /* border: solid 1.5px green; */
+
+    margin-top: 70px;
+    display: flex;
+    gap: 50px;
+    justify-content: space-evenly;
+    padding: 5px 30px;
+}
+
+.trofeu1, .trofeu2, .trofeu3{
+    /* border: solid 1.5px blue; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: transform 0.3s ease;
+}
+.trofeu1:hover, .trofeu2:hover, .trofeu3:hover{
+    transform: translateY(-10px);
+}
+
+.trofeu1 img, .trofeu2 img, .trofeu3 img{
+    height: 125px;
+    width: 120px;
+}
+.trofeu1 span, .trofeu2 span, .trofeu3 span{
+    color: var(--LaranjaWise);
+    font-family: "Montserrat";
+    font-weight: 700;font-size: 21px;
+
+    margin-top: 10px
+}
+.trofeu1 p, .trofeu2 p, .trofeu3 p{
+    color: #777777;
+    font-family: "Montserrat";
+    font-size: 17px;
+    text-align: center;
+
+    margin-top: 10px
+}
+
+
+/* Fonte base – use a que você já estiver usando no site */
+.footer {
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #ffffff;
+  margin-top: 100px;
+
+  /* Fundo usando a imagem */
+  background-image: url("imgs/FundoFooter.png"); /* ajusta o caminho se estiver em outra pasta */
+  background-repeat: no-repeat;
+  background-size: cover;          /* cobre toda a largura do footer */
+  background-position: center bottom; /* puxa o degradê pra baixo */
+}
+
+
+
+/* Parte de cima do footer */
+.footer-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.footer-column h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.footer-column p,
+.footer-column a,
+.footer-column li {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+/* Logo à direita */
+.footer-logo {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-logo .logo-text {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.footer-logo img{
+  height: 50px;
+}
+
+.footer-logo .logo-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Parte de baixo – direitos autorais */
+.footer-bottom {
+  text-align: center;
+  font-size: 10px;
+  padding: 10px 20px 18px;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .footer-top {
+    gap: 30px;
+  }
+
+  .footer-logo {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-logo {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .footer-logo .logo-text {
+    font-size: 26px;
+  }
+}

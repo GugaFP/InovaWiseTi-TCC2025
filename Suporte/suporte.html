@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InovaWiseTI</title>
+
+  <!-- Link da fonte Motserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <!-- ------------------------>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <!----------------------------->
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="img/FaviconRoxo.png" type="image/x-icon">
+  <script src="script.js" defer></script>
+
+</head>
+
+<body>
+  <header>
+    <nav>
+      <img src="img/LogoHeaderOfc.svg" alt="Logo InovaWise">
+      <div class="mobile-menu">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+      </div>
+      <ul class="nav-list">
+        <li><a href="../home.html">Home</a></li>
+        <li><a href="..Sobre/SobreNós.html">Sobre Nós</a></li>
+        <li><a href="..Serviços/servicos.html">Serviços</a></li>
+        <li><a href="..Feedback/Feed.html">Feedbacks</a></li>
+        <li id="suporte"><a href="../Suporte/suporte.html">Suporte</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="interest-section">
+
+  <!-- Decorativos de fundo -->
+  <img src="img/AlvoSuporteCimaEsq.png"  class="decor decor-top-left"  alt="">
+  <img src="img/AlvoSuporteBaixoEsq.png"  class="decor decor-bottom-left"  alt="">
+  <img src="img/AlvoSuporteCenter.png"     class="decor decor-right"  alt="">
+  <img src="img/MoçaVRSuporte.png"                class="decor decor-girl" alt="Profissional usando óculos de realidade virtual">
+
+  <!-- Card do formulário -->
+  <div class="form-card">
+    <h2>Formulário de Interesse</h2>
+
+    <form action="https://formsubmit.co/guilhermefellipe817@gmail.com" method="POST" id="formInterest">
+
+      <!-- Necessário para o FormSubmit -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="box">
+      <input type="hidden" name="_next" value="https://google.com">
+
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Endereço de e-mail</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="empresa">Empresa</label>
+        <input type="text" id="empresa" name="empresa" required />
+      </div>
+
+      <div class="form-group">
+        <label for="servico">Selecione seu Serviço:</label>
+        <select id="servico" name="servico" required>
+          <option value="" disabled selected>Escolha uma opção</option>
+          <option value="Cloud">Cloud</option>
+          <option value="Segurança">Segurança</option>
+          <option value="Infraestrutura">Infraestrutura</option>
+          <option value="Consultoria">Consultoria</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-enviar">Enviar</button>
+
+      <div id="msgSucesso" class="msg-sucesso">Formulário enviado com sucesso!</div>
+    </form>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h4>Fale com a gente</h4>
+        <p>Alameda dos Maracatins, 1217<br>
+          9º andar - Moema - São Paulo - SP</p>
+        <a href="mailto:marketing@inovawise.com.br">
+          marketing@inovawise.com.br
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h4>A Inovawise</h4>
+        <ul>
+          <li><a href="../Sobre/SobreNós.html">Nossa história</a></li>
+          <li><a href="../Sobre/SobreNós.html">Premiações</a></li>
+          <li><a href="../Suporte/suporte.html">Contate-Nos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-logo">
+        <!-- Se tiver o arquivo do logo, troca o <span> por <img> -->
+        <img src="img/Inovawise logo footer.png" alt="Inovawise">
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright 2025 InovaWise® - Todos os direitos reservados. |
+        <a href="#">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  const form = document.getElementById("formInterest");
+  const msg = document.getElementById("msgSucesso");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault(); // impede a mudança de página
+
+    // Envia os dados para o FormSubmit
+    const data = new FormData(form);
+
+    await fetch(form.action, {
+      method: "POST",
+      body: data,
+    });
+
+    // Mostra a mensagem de sucesso
+    msg.style.display = "block";
+
+    // Limpa os campos
+    form.reset();
+
+    // Some depois de 4 segundos
+    setTimeout(() => {
+      msg.style.display = "none";
+    }, 4000);
+  });
+</script>
+
+</body>
+
+</html>
